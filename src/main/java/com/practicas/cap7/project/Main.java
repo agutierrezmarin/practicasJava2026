@@ -37,6 +37,22 @@ public class Main {
 
     }
 
+    private void seedData() {
+        dinosaurs[dinoCount++] = new Dinosaur("Rexi", "T Rex", 15, 8000);
+        dinosaurs[dinoCount++] = new Dinosaur("Spike", "triceratops", 8, 900);
+        dinosaurs[dinoCount++] = new Dinosaur("Tini", "velociraptor", 1, 15);
+        dinosaurs[dinoCount++] = new Dinosaur("Bronti", "Brontosaurus", 20, 30000);
+        dinosaurs[dinoCount++] = new Dinosaur("Dory", "Parasauroplupus", 5, 600);
+
+        // empleado de muestra
+        employees[employeeCount++] = new Employee("Dr. Ellie Grant", "Veterinaria");
+        employees[employeeCount++] = new Employee("Phd. Alan Grant", "paleontologo");
+        employees[employeeCount++] = new Employee("Muldon Doug", "Seguridad");
+
+        // cuenta el numero de visitantes actuales
+        visitorCount = 120;
+    }
+
     // este es el bucle principal
     private void start() {
         while (true) {
@@ -63,6 +79,35 @@ public class Main {
         }
     }
 
+    private void exitApp() {
+        System.out.println("!Hasta pronto gracias por usar el asistente Parque Jurasico¡");
+        scanner.close();
+        System.exit(0);
+    }
+
+    private void showAverageAge() {
+        if (dinoCount == 0) {
+            System.out.println("No hay dinos registrados");
+            return;
+        }
+        int[] ages = new int[dinoCount];
+        for (int i = 0; i < dinoCount; i++) {
+            ages[i] = dinosaurs[i].getAge();
+        }
+        double avg = averageAge(ages);
+        System.out.printf("Edad promedio de %d  dinosaurios, es: %.1f años%n", dinoCount, avg);
+    }
+
+    private double averageAge(int[] ages) {
+        if (ages == null || ages.length == 0)
+            return -1;
+        int sum = 0;
+        for (int age : ages) {
+            sum += age;
+        }
+        return (double) sum / ages.length;
+    }
+
     private void manageStaff() {
         System.out.println("gestion de personal");
         System.out.println("a) agregar empleado");
@@ -76,8 +121,29 @@ public class Main {
         }
     }
 
-    private void addEmployee() {
+    private void listEmployee() {
+        if (employeeCount == 0) {
+            System.out.println("No hay empleados registrados");
+            return;
+        }
+        System.out.println("Personal del parque");
+        System.out.printf("%4s %-20s %s%n", "#", "Nombre", "Rol");
+        System.out.println("-".repeat(40));
+        for (int i = 0; i <= employeeCount; i++) {
+            System.out.printf("%-4d %s%n", i + 1, employees[i]);
+        }
 
+    }
+
+    private void addEmployee() {
+        if (employeeCount >= MAX_EMPLOYEE) {
+            System.out.println("Limite de empleados alcanzado");
+            return;
+        }
+        String name = readString("Nombre del empleado: ");
+        String role = readString("Rol (verterinario/guia/seguridad/otro): ");
+        employees[employeeCount++] = new Employee(name, role);
+        System.out.println("empleado registrado de forma correcta. " + name + " ,Rol: " + role);
     }
 
     private void checkVisitorsCount() {
@@ -194,6 +260,35 @@ public class Main {
     }
 
     // eliminar dinosaurio
+
+    private double readDouble(String prompt) {
+        while (true) {
+            System.out.println(prompt);
+            try {
+                double value = Double.parseDouble(scanner.nextLine().trim());
+                return value;
+            } catch (NumberFormatException e) {
+                System.out.println("->Ingresa un numero decimal valido");
+            }
+        }
+    }
+
+    private int readInt(String prompt) {
+        while (true) {
+            System.out.println(prompt);
+            try {
+                int value = Integer.parseInt(scanner.nextLine().trim());
+                return value;
+            } catch (NumberFormatException e) {
+                System.out.println("-> Ingresa un numero entero valido.");
+            }
+        }
+    }
+
+    private String readString(String prompt) {
+        System.out.println(prompt);
+        return scanner.nextLine().trim();
+    }
 
     // menu de la aplicacion
     private void displayMenu() {

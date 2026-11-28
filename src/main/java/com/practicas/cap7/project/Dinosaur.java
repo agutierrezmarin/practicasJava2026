@@ -56,7 +56,7 @@ public class Dinosaur {
 
     @Override
     public String toString() {
-        return String.format("%-12s | %-18s | %3s | %3d años | %8.1f kg | %-10s | %.2f kg/dia ", name, species, age,
+        return String.format("%-12s | %-18s | %3d años | %8.1f kg | %-10s | %.2f kg/dia ", name, species, age,
                 weightKg, lifeStage(), dailyFoodKg());
     }
 
